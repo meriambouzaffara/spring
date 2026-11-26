@@ -1,6 +1,6 @@
+
 package tn.esprit.autoloc.autoloc.controllers;
 
-import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.autoloc.service.VehiculeService;
@@ -9,10 +9,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/vehicule")
-@AllArgsConstructor
 public class VehiculeController {
 
     private final VehiculeService vehiculeService;
+
+    public VehiculeController(VehiculeService vehiculeService) {
+        this.vehiculeService = vehiculeService;
+    }
 
     @GetMapping
     public List<Vehicule> getAllVehicules() {
@@ -34,8 +37,8 @@ public class VehiculeController {
         return vehiculeService.updateVehicule(vehicule);
     }
 
-    @DeleteMapping("/{id}")
-    public void deleteVehicule(@PathVariable Long id) {
+    @DeleteMapping
+    public void deleteVehicule(@RequestParam Long id) {
         vehiculeService.removeVehicule(id);
     }
 }
